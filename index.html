@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Numerología Lotería · 21/01/1969</title>
+<style>
+  :root{
+    --color-text-primary:#111;
+    --color-text-secondary:#555;
+    --color-text-tertiary:#999;
+    --color-background-primary:#ffffff;
+    --color-background-secondary:#f5f5f5;
+    --color-border-tertiary:#e5e5e5;
+    --color-border-secondary:#ccc;
+    --color-border-primary:#999;
+    --font-sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  }
+  @media(prefers-color-scheme:dark){
+    :root{
+      --color-text-primary:#f0f0f0;
+      --color-text-secondary:#aaa;
+      --color-text-tertiary:#666;
+      --color-background-primary:#1a1a1a;
+      --color-background-secondary:#252525;
+      --color-border-tertiary:#333;
+      --color-border-secondary:#444;
+      --color-border-primary:#666;
+    }
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:var(--font-sans);color:var(--color-text-primary);background:var(--color-background-secondary);min-height:100vh;padding:1.5rem 1rem;}
+  .container{max-width:640px;margin:0 auto;}
+  .header{text-align:center;margin-bottom:24px;}
+  .header h1{font-size:20px;font-weight:700;margin-bottom:4px;}
+  .header p{font-size:13px;color:var(--color-text-secondary);}
+  .stitle{font-size:11px;font-weight:600;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.07em;margin:0 0 10px;}
+  .card{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:12px;padding:1rem 1.25rem;margin-bottom:12px;}
+  .pill{display:inline-flex;align-items:center;justify-content:center;min-width:34px;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:600;border:.5px solid #ddd;}
+  .p-gold{background:#FAEEDA;color:#633806;border-color:#EF9F27;}
+  .p-purple{background:#EEEDFE;color:#26215C;border-color:#7F77DD;}
+  .p-blue{background:#E6F1FB;color:#0C447C;border-color:#378ADD;}
+  .p-coral{background:#FAECE7;color:#4A1B0C;border-color:#D85A30;}
+  .p-teal{background:#E0F4F4;color:#0A4A4A;border-color:#1E9E9E;}
+  .nrow{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0;}
+  .badge{display:inline-block;font-size:10px;padding:2px 8px;border-radius:6px;font-weight:600;}
+  .b-alta{background:#FAEEDA;color:#633806;}
+  .b-muyalta{background:#E1F5EE;color:#085041;}
+  .b-especial{background:#EEEDFE;color:#26215C;}
+  .b-media{background:#E6F1FB;color:#0C447C;}
+  .slabel{font-size:11px;color:var(--color-text-secondary);margin:10px 0 4px;font-weight:500;}
+  .divider{border:none;border-top:.5px solid var(--color-border-tertiary);margin:12px 0;}
+  .gbtn{width:100%;padding:9px;font-size:12px;font-weight:500;border-radius:8px;border:.5px solid var(--color-border-secondary);background:transparent;color:var(--color-text-primary);cursor:pointer;margin-top:10px;}
+  .gbtn:hover{background:var(--color-background-secondary);}
+  .note{font-size:11px;color:var(--color-text-tertiary);margin-top:12px;line-height:1.55;text-align:center;}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;}
+  .tab{padding:5px 13px;border-radius:999px;font-size:12px;font-weight:500;border:.5px solid var(--color-border-secondary);cursor:pointer;background:transparent;color:var(--color-text-secondary);}
+  .tab.active{background:var(--color-background-secondary);color:var(--color-text-primary);border-color:var(--color-border-primary);}
+  .t-june{border-color:#1E9E9E;color:#0A4A4A;background:#E0F4F4;}.t-june.active{background:#1E9E9E;color:#fff;}
+  .t-lot{border-color:#7F77DD;color:#26215C;background:#EEEDFE;}.t-lot.active{background:#7F77DD;color:#fff;}
+  .t-baloto{border-color:#C62828;color:#4A1B0C;background:#FAECE7;}.t-baloto.active{background:#C62828;color:#fff;}
+  .result-block{background:var(--color-background-secondary);border-radius:10px;padding:14px;margin-bottom:10px;}
+  .result-block-title{font-size:11px;font-weight:600;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.05em;margin:0 0 10px;}
+  .result-fields{display:flex;gap:10px;}
+  .result-field{flex:1;background:var(--color-background-primary);border-radius:8px;padding:10px;text-align:center;border:.5px solid var(--color-border-tertiary);}
+  .rf-label{font-size:10px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.05em;margin:0 0 4px;}
+  .rf-value{font-size:26px;font-weight:800;letter-spacing:3px;margin:0;}
+  .rf-hint{font-size:10px;color:var(--color-text-tertiary);margin:3px 0 0;}
+  .jh{display:grid;grid-template-columns:75px 110px 1fr;gap:8px;font-size:10px;color:var(--color-text-tertiary);text-transform:uppercase;padding-bottom:6px;border-bottom:.5px solid var(--color-border-tertiary);margin-bottom:4px;}
+  .jr{display:grid;grid-template-columns:75px 110px 1fr;gap:8px;align-items:center;padding:7px 0;border-bottom:.5px solid var(--color-border-tertiary);}
+  .jr:last-child{border-bottom:none;}
+  .jr.today{background:#E0F4F4;border-radius:8px;padding:7px 8px;margin:2px -8px;}
+  .jnums{display:flex;flex-wrap:wrap;gap:3px;}
+  .lot-card{background:var(--color-background-secondary);border-radius:10px;padding:14px;margin-bottom:10px;border-left:3px solid #ccc;}
+  .lot-name{font-size:14px;font-weight:600;margin:0 0 2px;}
+  .lot-meta{font-size:11px;color:var(--color-text-secondary);margin:0 0 12px;}
+  .lot-fields{display:flex;gap:10px;}
+  .lot-field{flex:1;background:var(--color-background-primary);border-radius:8px;padding:10px;text-align:center;}
+  .lf-label{font-size:10px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.05em;margin:0 0 4px;}
+  .lf-value{font-size:24px;font-weight:800;letter-spacing:3px;margin:0;}
+  .brow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:16px 0 28px;}
+  .ball{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff;position:relative;box-shadow:0 2px 8px rgba(0,0,0,.2);}
+  .bm{background:linear-gradient(135deg,#1565C0,#42A5F5);}
+  .bs{background:linear-gradient(135deg,#B71C1C,#EF5350);width:58px;height:58px;font-size:18px;}
+  .blabel{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font-size:9px;color:var(--color-text-secondary);white-space:nowrap;}
+  .plus{display:flex;align-items:center;margin-bottom:22px;color:#999;font-size:20px;}
+  .ibox{background:var(--color-background-secondary);border-radius:8px;padding:12px;font-size:12px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:12px;}
+  .dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+  .dbox{background:var(--color-background-secondary);border-radius:8px;padding:10px;text-align:center;}
+  .dtabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px;}
+  .dtab{padding:4px 10px;border-radius:999px;font-size:11px;font-weight:500;border:.5px solid var(--color-border-secondary);cursor:pointer;background:transparent;color:var(--color-text-secondary);}
+  .dtab.active{background:var(--color-background-secondary);color:var(--color-text-primary);border-color:var(--color-border-primary);}
+  @media(max-width:500px){
+    .result-fields,.lot-fields,.dgrid{grid-template-columns:1fr;}
+    .jh,.jr{grid-template-columns:60px 90px 1fr;}
+    .ball{width:42px;height:42px;font-size:13px;}
+    .bs{width:48px;height:48px;}
+    .rf-value,.lf-value{font-size:20px;}
+  }
+</style>
+
+<link rel="manifest" href="/manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="NumLotería">
+<meta name="theme-color" content="#1E9E9E">
+<link rel="apple-touch-icon" href="/icon-192.png">
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>🔢 Numerología Lotería</h1>
+    <p>Perfil: 21/01/1969 · Premio: 15-44 del 29/09/2025</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab t-june" id="tb-june" onclick="showSection('june')">📅 22–30 jun</button>
+    <button class="tab" id="tb-0" onclick="showDay(0)">02/07</button>
+    <button class="tab" id="tb-1" onclick="showDay(1)">29/09</button>
+    <button class="tab" id="tb-2" onclick="showDay(2)">11/11</button>
+    <button class="tab" id="tb-3" onclick="showDay(3)">21/01/27</button>
+    <button class="tab t-lot" id="tb-lot" onclick="showSection('lot')">🎟 Loterías</button>
+    <button class="tab t-baloto" id="tb-baloto" onclick="showSection('baloto')">🔴 Baloto</button>
+  </div>
+
+  <div id="day-panel" style="display:none"></div>
+  <div id="june-panel" style="display:none"></div>
+  <div id="lot-panel" style="display:none"></div>
+  <div id="baloto-panel" style="display:none"></div>
+
+  <p class="note">⚠️ La numerología es una práctica espiritual y simbólica. No garantiza premios. Juega con responsabilidad.</p>
+</div>
+
+<script>
+const DOB={d:21,m:1,y:1969};
+const LIFE=2,WIN_VIB=11,WIN_NUMS=[15,44];
+const PCORE=[1,2,6,7,9,11,15,22,29,44];
+const CACHE={};
+
+function rN(n,km=true){
+  while(n>9){if(km&&(n===11||n===22||n===33||n===44))break;n=[...String(n)].reduce((a,b)=>a+ +b,0);}
+  return n;
+}
+function vName(v){return{1:'Inicio',2:'Armonía',3:'Creatividad',4:'Estabilidad',5:'Cambio',6:'Amor',7:'Sabiduría',8:'Poder',9:'Cierre',11:'Maestro 11',22:'Maestro 22'}[v]||''+v;}
+function dDigs(d,m,y){return[...String(d).padStart(2,'0'),...String(m).padStart(2,'0'),...String(y)].map(Number).filter(x=>x>0);}
+function dSum(d,m,y){return[...String(d).padStart(2,'0'),...String(m).padStart(2,'0'),...String(y)].map(Number).reduce((a,b)=>a+b,0);}
+function nW(n){
+  let w=1;const r=rN(n);
+  if(PCORE.includes(n))w+=5;if(PCORE.includes(r))w+=3;
+  if(WIN_NUMS.includes(n))w+=4;if(n===WIN_VIB||n===LIFE)w+=4;
+  if([11,22].includes(n))w+=3;if(n===DOB.d||n===DOB.m)w+=2;
+  if(n===29||n===9)w+=2;return w;
+}
+function nWhy(n){
+  const r=rN(n);const why=[];
+  if(WIN_NUMS.includes(n))why.push('número premiado');
+  if(n===WIN_VIB)why.push('vibración del día ganador (11)');
+  if(n===LIFE)why.push('número de vida (2)');
+  if([11,22].includes(n))why.push('número maestro');
+  if(n===DOB.d)why.push('día de nacimiento (21)');
+  if(n===DOB.m)why.push('mes de nacimiento (1)');
+  if(n===29)why.push('reduce al maestro 11');
+  if(n===9)why.push('número de cierre y culminación');
+  if(PCORE.includes(n)&&!why.length)why.push('núcleo numerológico personal');
+  if(PCORE.includes(r)&&!why.some(s=>s.includes('núcleo')))why.push(`reduce a ${r} (núcleo personal)`);
+  return why;
+}
+function nScore(n){
+  const w=nW(n);
+  if(w>=15)return{label:'⭐⭐⭐ Muy alta',stars:3,color:'#085041',bg:'#E1F5EE',border:'#1E9E9E'};
+  if(w>=10)return{label:'⭐⭐ Alta',stars:2,color:'#633806',bg:'#FAEEDA',border:'#EF9F27'};
+  if(w>=6) return{label:'⭐ Media',stars:1,color:'#0C447C',bg:'#E6F1FB',border:'#378ADD'};
+  return{label:'Normal',stars:0,color:'var(--color-text-secondary)',bg:'var(--color-background-secondary)',border:'var(--color-border-tertiary)'};
+}
+function wS(pool,count,weights){
+  const res=new Set();const tot=weights.reduce((a,b)=>a+b,0);let t=0;
+  while(res.size<count&&t<800){t++;let r=Math.random()*tot;for(let i=0;i<pool.length;i++){r-=weights[i];if(r<=0){res.add(pool[i]);break;}}}
+  return[...res];
+}
+function mkPool(min,max,xfn){
+  const p=[],w=[];for(let i=min;i<=max;i++){p.push(i);w.push(nW(i)*(xfn?xfn(i):1));}return{p,w};
+}
+function once(k,fn){if(!CACHE[k])CACHE[k]=fn();return CACHE[k];}
+
+function gen4(extraDigs=[]){
+  const{p,w}=mkPool(0,9,n=>extraDigs.includes(n)||PCORE.includes(n)?2:1);
+  return Array.from({length:4},()=>wS(p,1,w)[0]).join('');
+}
+function gen3(extraDigs=[]){
+  const{p,w}=mkPool(0,9,n=>extraDigs.includes(n)||PCORE.includes(n)?2:1);
+  for(let t=0;t<400;t++){
+    const d=Array.from({length:3},()=>wS(p,1,w)[0]);
+    const sv=rN(d.reduce((a,b)=>a+b,0));
+    if(PCORE.includes(sv)||d.some(x=>PCORE.includes(x)))return d.join('');
+  }
+  return'029';
+}
+
+function pills(nums,cls,showScore=false){
+  return nums.map(n=>{
+    const sc=nScore(nW(n));
+    const isTop=nW(n)>=15;
+    const style=isTop?`border-width:1.5px;font-size:13px;box-shadow:0 0 0 2px ${sc.border}40`:'';
+    const star=isTop?'⭐':'';
+    return`<span class="pill ${cls}" style="${style}" title="${nWhy(n).join(', ')||''}">${star}${n}</span>`;
+  }).join('');
+}
+
+function numResonanceHtml(numStr, acento){
+  const digits=[...numStr].map(Number);
+  const total=digits.reduce((a,b)=>a+b,0);
+  const vib=rN(total);
+  const sc=nScore(total);
+  // Razones de cada dígito prominente
+  const highlights=digits.filter(d=>d>0&&nW(d)>=6);
+  const uniqueHL=[...new Set(highlights)];
+  const reasons=[];
+  uniqueHL.forEach(d=>{const w=nWhy(d);if(w.length)reasons.push(...w.map(r=>`Dígito ${d}: ${r}`));});
+  // Razón de la suma
+  const vibWhy=nWhy(vib);
+  if(vibWhy.length)reasons.push(`Suma ${total}→${vib}: ${vibWhy[0]}`);
+  return`<div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:${sc.bg};border:.5px solid ${sc.border}">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:${reasons.length?'6px':'0'}">
+      <span style="font-size:11px;font-weight:700;color:${sc.color}">${sc.label} resonancia</span>
+      <span style="font-size:10px;color:${sc.color};opacity:.8">Suma ${total} → vib ${vib} · ${vName(vib)}</span>
+    </div>
+    ${reasons.length?`<p style="font-size:10px;color:${sc.color};opacity:.85;line-height:1.5;margin:0">${reasons.slice(0,3).join(' · ')}</p>`:''}
+  </div>`;
+}
+function resultBlockHtml(title,numero,serie,acento){
+  const sv=rN([...serie].map(Number).reduce((a,b)=>a+b,0));
+  const ssc=nScore(sv);
+  return`<div class="result-block">
+    <p class="result-block-title">${title}</p>
+    <div class="result-fields">
+      <div class="result-field">
+        <p class="rf-label">Número</p>
+        <p class="rf-value" style="color:${acento}">${numero}</p>
+        <p class="rf-hint">4 cifras · chance / lotería</p>
+      </div>
+      <div class="result-field">
+        <p class="rf-label">Serie</p>
+        <p class="rf-value" style="color:#534AB7">${serie}</p>
+        <p class="rf-hint">Vibración ${sv} · ${vName(sv)}</p>
+      </div>
+    </div>
+    ${numResonanceHtml(numero,acento)}
+  </div>`;
+}
+
+function genRefNums(digs,vib){
+  const dobDigs=dDigs(DOB.d,DOB.m,DOB.y);
+  const cx=new Set();
+  [...new Set(digs)].forEach(a=>{dobDigs.forEach(b=>{if(a>0&&b>0){
+    cx.add(rN(a+b,true));
+    if(a*10+b<=43)cx.add(a*10+b);
+    if(b*10+a<=43)cx.add(b*10+a);
+  }});});
+  const vm=new Set();for(let i=1;i<=5;i++){const v=vib*i;if(v<=43)vm.add(v);}
+  return[...new Set([...digs,...cx,...vm,LIFE,WIN_VIB,...WIN_NUMS,vib])].filter(n=>n>0&&n<=43).sort((a,b)=>a-b);
+}
+
+const DAYS=[
+  {label:'02/07/2026',badge:'media',bcls:'b-media',d:2,m:7,y:2026,vib:1,
+   vibLabel:'Vibración 1 · inicio y nuevos comienzos',
+   desc:'0+2+0+7+2+0+2+6 = 19 → 10 → 1',
+   why:'Número de inicio y apertura de ciclos. Resuena con tu mes de nacimiento (enero=1) y el dígito 1 de tu día 21.',color:'#0C447C'},
+  {label:'29/09/2026',badge:'muy alta',bcls:'b-muyalta',d:29,m:9,y:2026,vib:11,
+   vibLabel:'Vibración 11 · aniversario exacto del premio',
+   desc:'Día 29 → número maestro 11 · mes 9 cierre',
+   why:'El día 29 repite el número maestro 11 del día que ganaste, y septiembre es mes 9. La resonancia más alta de 2026.',color:'#0F6E56'},
+  {label:'11/11/2026',badge:'muy alta',bcls:'b-muyalta',d:11,m:11,y:2026,vib:22,
+   vibLabel:'Vibración 22 · número maestro arquitecto',
+   desc:'Día 11 + mes 11 → activa el maestro 22',
+   why:'Doble 11 activa el 22, número maestro de mayor manifestación material. Solo ocurre una vez al año.',color:'#534AB7'},
+  {label:'21/01/2027',badge:'especial',bcls:'b-especial',d:21,m:1,y:2027,vib:6,
+   vibLabel:'Vibración 6 · amor, equilibrio y cosecha',
+   desc:'2+1+0+1+2+0+2+7 = 15 → 6 · misma vibración del 15 ganador',
+   why:'Tu cumpleaños en 2027 reduce a 6, igual que la vibración del 15 ganador. Año 2027 → 11. Energía máxima personal.',color:'#993C1D'},
+];
+
+const LOTERIAS=[
+  {name:'Lotería de Bogotá',      dia:'Jueves',  color:'#0C447C'},
+  {name:'Lotería de Boyacá',      dia:'Sábado',  color:'#0F6E56'},
+  {name:'Lotería de Santander',   dia:'Viernes', color:'#534AB7'},
+  {name:'Lotería de Cundinamarca',dia:'Lunes',   color:'#993C1D'},
+  {name:'Lotería Cruz Roja',      dia:'Martes',  color:'#8B1A1A'},
+  {name:'Lotería de Manizales',    dia:'Miércoles',color:'#6A1F6B'},
+];
+
+function setActive(id){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  const el=document.getElementById(id);if(el)el.classList.add('active');
+  ['day-panel','june-panel','lot-panel','baloto-panel'].forEach(p=>document.getElementById(p).style.display='none');
+}
+
+function genDayData(day){
+  const digs=dDigs(day.d,day.m,day.y);
+  const refNums=genRefNums(digs,day.vib);
+  const masterNums=refNums.filter(n=>[11,22,33,44].includes(n));
+  const personalNums=refNums.filter(n=>PCORE.includes(n)&&!masterNums.includes(n));
+  const crossNums=refNums.filter(n=>!masterNums.includes(n)&&!personalNums.includes(n)).slice(0,10);
+  const combos=Array.from({length:3},(_,i)=>({
+    numero:gen4(digs),serie:gen3(digs),
+    label:['Combinación principal','Combinación alternativa','Combinación de respaldo'][i]
+  }));
+  return{masterNums,personalNums,crossNums,combos};
+}
+
+function showDay(idx){
+  setActive('tb-'+idx);
+  const panel=document.getElementById('day-panel');panel.style.display='block';
+  const key='day'+idx;
+  if(CACHE[key]){panel.innerHTML=CACHE[key];return;}
+  const day=DAYS[idx];
+  const{masterNums,personalNums,crossNums,combos}=genDayData(day);
+  panel.innerHTML=`
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+        <span style="font-size:16px;font-weight:600">${day.label}</span>
+        <span class="badge ${day.bcls}">${day.badge}</span>
+      </div>
+      <p style="font-size:12px;font-weight:600;margin:0 0 3px">${day.vibLabel}</p>
+      <p style="font-size:11px;color:var(--color-text-secondary);margin:0 0 6px">${day.desc}</p>
+      <p style="font-size:12px;color:var(--color-text-secondary);line-height:1.6;margin:0 0 10px">${day.why}</p>
+      <div class="divider"></div>
+      ${masterNums.length?`<p class="slabel">Números maestros activos</p><div class="nrow">${pills(masterNums,'p-gold')}</div>`:''}
+      ${personalNums.length?`<p class="slabel">Vibración personal</p><div class="nrow">${pills(personalNums,'p-purple')}</div>`:''}
+      ${crossNums.length?`<p class="slabel">Cruce nacimiento × fecha</p><div class="nrow">${pills(crossNums,'p-coral')}</div>`:''}
+    </div>
+    <div class="card">
+      <p class="stitle">Números y series para jugar este día</p>
+      <p style="font-size:11px;color:var(--color-text-secondary);margin:0 0 12px">Generados desde la vibración del día cruzada con tu perfil numerológico</p>
+      ${combos.map(c=>resultBlockHtml(c.label,c.numero,c.serie,day.color)).join('')}
+      <button class="gbtn" onclick="refreshDay(${idx})">Regenerar ↻</button>
+    </div>`;
+  CACHE[key]=panel.innerHTML;
+}
+function refreshDay(idx){delete CACHE['day'+idx];showDay(idx);}
+
+function buildJuneDays(){
+  return Array.from({length:9},(_,i)=>{
+    const d=22+i;
+    const vib=rN(dSum(d,6,2026));
+    const digs=dDigs(d,6,2026);
+    const{p,w}=mkPool(1,9,n=>digs.includes(n)||rN(n)===vib?2:1);
+    const top=wS(p,6,w).sort((a,b)=>a-b);
+    const combos=Array.from({length:2},(_,j)=>({
+      numero:gen4(digs),serie:gen3(digs),
+      label:['Combinación principal','Combinación alternativa'][j]
+    }));
+    return{d,vib,vibStr:vName(vib),top,combos};
+  });
+}
+
+function showSection(name){
+  if(name==='june'){
+    setActive('tb-june');
+    const panel=document.getElementById('june-panel');panel.style.display='block';
+    const jdays=once('jdays',buildJuneDays);
+    const todayD=(()=>{const n=new Date();return(n.getFullYear()===2026&&n.getMonth()===5)?n.getDate():null;})();
+    const rows=jdays.map(({d,vib,vibStr,top})=>{
+      const isToday=d===todayD;
+      const isMaster=[11,22].includes(vib);
+      return`<div class="jr${isToday?' today':''}">
+        <span style="font-size:13px;font-weight:600">${String(d).padStart(2,'0')}/06${isToday?' 🔵':''}</span>
+        <span><span class="pill ${isMaster?'p-gold':'p-teal'}" style="font-size:11px;padding:2px 8px">${vib}·${vibStr}</span></span>
+        <div class="jnums">${pills(top,'p-blue')}</div>
+      </div>`;
+    }).join('');
+    const todayIdx=todayD?jdays.findIndex(({d})=>d===todayD):0;
+    const startIdx=todayIdx>=0?todayIdx:0;
+    const dtabs=jdays.map(({d},i)=>`<button class="dtab${i===startIdx?' active':''}" id="jt-${i}" onclick="showJuneDay(${i})">${d}/06</button>`).join('');
+    panel.innerHTML=`
+      <div class="card">
+        <p class="stitle">Del 22 al 30 de junio 2026</p>
+        <p style="font-size:12px;color:var(--color-text-secondary);margin:0 0 12px">Números de referencia por vibración diaria · fijos esta sesión · hoy 🔵</p>
+        <div class="jh"><span>Fecha</span><span>Vibración</span><span>Referencia</span></div>${rows}
+      </div>
+      <div class="card">
+        <p class="stitle">Número y serie para apostar · selecciona el día</p>
+        <div class="dtabs" id="june-dtabs">${dtabs}</div>
+        <div id="june-detail"></div>
+      </div>`;
+    showJuneDay(startIdx);
+  }
+  else if(name==='lot'){
+    setActive('tb-lot');
+    const panel=document.getElementById('lot-panel');panel.style.display='block';
+    const data=once('lot',()=>LOTERIAS.map(l=>({...l,numero:gen4(),serie:gen3()})));
+    panel.innerHTML=`<div class="card">
+      <p class="stitle">Sugerencias por lotería · fijas esta sesión</p>
+      <p style="font-size:11px;color:var(--color-text-tertiary);margin:0 0 14px">La serie viene impresa en el billete — úsala como referencia al comparar.</p>
+      ${data.map(l=>`
+        <div class="lot-card" style="border-left-color:${l.color}">
+          <p class="lot-name" style="color:${l.color}">${l.name}</p>
+          <p class="lot-meta">Juega los ${l.dia} · 4 cifras + serie 3 dígitos</p>
+          <div class="lot-fields">
+            <div class="lot-field"><p class="lf-label">Número</p><p class="lf-value" style="color:${l.color}">${l.numero}</p></div>
+            <div class="lot-field"><p class="lf-label">Serie</p><p class="lf-value" style="color:#534AB7">${l.serie}</p></div>
+          </div>
+          ${numResonanceHtml(l.numero,l.color)}
+        </div>`).join('')}
+      <button class="gbtn" onclick="refreshLot()">Regenerar todas ↻</button>
+    </div>`;
+  }
+  else if(name==='baloto'){
+    setActive('tb-baloto');
+    const panel=document.getElementById('baloto-panel');panel.style.display='block';
+    const b=once('baloto',genBaloto);
+    renderBaloto(panel,b);
+  }
+}
+
+function refreshLot(){delete CACHE.lot;showSection('lot');}
+
+window._jIdx=0;
+function showJuneDay(i){
+  window._jIdx=i;
+  document.querySelectorAll('.dtab').forEach((t,j)=>t.classList.toggle('active',j===i));
+  const jdays=once('jdays',buildJuneDays);
+  const{d,vib,vibStr,combos}=jdays[i];
+  const detail=document.getElementById('june-detail');
+  if(!detail)return;
+  detail.innerHTML=`
+    <div style="margin-bottom:12px">
+      <span style="font-size:13px;font-weight:600">${String(d).padStart(2,'0')}/06/2026</span>
+      <span style="font-size:12px;color:var(--color-text-secondary);margin-left:8px">Vibración ${vib} · ${vibStr}</span>
+    </div>
+    ${combos.map(c=>resultBlockHtml(c.label,c.numero,c.serie,'#1E9E9E')).join('')}`;
+}
+
+function genBaloto(){
+  const{p,w}=mkPool(1,43);const nums=wS(p,5,w).sort((a,b)=>a-b);
+  const{p:ps,w:ws}=mkPool(1,16);const sb=wS(ps,1,ws)[0];
+  return{nums,sb};
+}
+function renderBaloto(panel,b){
+  const sv=rN(b.nums.reduce((a,x)=>a+x,0));
+  panel.innerHTML=`<div class="card">
+    <p class="stitle">Baloto · combinación numerológica</p>
+    <p style="font-size:12px;color:var(--color-text-secondary);margin:0 0 4px">5 números del 1 al 43 · Superbalota del 1 al 16</p>
+    <p style="font-size:11px;color:var(--color-text-tertiary);margin:0 0 14px">Sorteos: lunes, miércoles y sábados ~11 p.m. · Canal 1</p>
+    <div class="ibox">Pesos: vida=<strong>2</strong>, día ganador=<strong>11</strong>, premiados <strong>15 y 44</strong>. Suma de los 5 = <strong>${b.nums.reduce((a,x)=>a+x,0)}</strong> → vibración <strong>${sv}</strong> (${vName(sv)}).</div>
+    <div style="display:flex;flex-direction:column;align-items:center">
+      <div class="brow">
+        ${b.nums.map((n,i)=>`<div style="position:relative;margin-bottom:22px"><div class="ball bm">${n}</div><span class="blabel">N°${i+1}</span></div>`).join('')}
+        <div class="plus">+</div>
+        <div style="position:relative;margin-bottom:22px"><div class="ball bs">${b.sb}</div><span class="blabel">Superbalota</span></div>
+      </div>
+    </div>
+    <button class="gbtn" style="border-color:#C62828;color:#4A1B0C" onclick="refreshBaloto()">Regenerar ↻</button>
+  </div>
+  <div class="card">
+    <p class="stitle">Mejores días Baloto según tus ciclos</p>
+    <div class="dgrid">
+      <div class="dbox"><p style="font-size:11px;color:var(--color-text-secondary);margin:0 0 3px">Esta semana</p><p style="font-size:13px;font-weight:600">Jue 25/06</p><p style="font-size:10px;color:var(--color-text-tertiary);margin:3px 0 0">Vib 8 · poder</p></div>
+      <div class="dbox" style="background:#FAEEDA;border:.5px solid #EF9F27"><p style="font-size:11px;color:#633806;margin:0 0 3px">Ciclo alto</p><p style="font-size:13px;font-weight:600;color:#633806">Mar 29/09</p><p style="font-size:10px;color:#633806;margin:3px 0 0">Vib 11 · maestro</p></div>
+      <div class="dbox" style="background:#EEEDFE;border:.5px solid #7F77DD"><p style="font-size:11px;color:#26215C;margin:0 0 3px">Máxima</p><p style="font-size:13px;font-weight:600;color:#26215C">Mié 11/11</p><p style="font-size:10px;color:#26215C;margin:3px 0 0">Vib 22 · arquitecto</p></div>
+    </div>
+  </div>`;
+}
+function refreshBaloto(){delete CACHE.baloto;const b=once('baloto',genBaloto);renderBaloto(document.getElementById('baloto-panel'),b);}
+
+showSection('june');
+</script>
+
+<div id="install-bar" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#1E9E9E;color:#fff;padding:14px 16px;z-index:9999;align-items:center;justify-content:space-between;box-shadow:0 -2px 12px rgba(0,0,0,.25)">
+  <div style="display:flex;align-items:center;gap:10px">
+    <span style="font-size:22px">📲</span>
+    <div>
+      <p style="font-size:13px;font-weight:700;margin:0">Instalar como app</p>
+      <p style="font-size:11px;margin:0;opacity:.85">Sin Play Store · funciona sin internet</p>
+    </div>
+  </div>
+  <div style="display:flex;gap:8px;flex-shrink:0">
+    <button onclick="installApp()" style="background:#fff;color:#0A4A4A;border:none;border-radius:20px;padding:7px 16px;font-size:12px;font-weight:700;cursor:pointer">Instalar</button>
+    <button onclick="document.getElementById('install-bar').style.display='none'" style="background:rgba(255,255,255,.2);color:#fff;border:none;border-radius:50%;width:28px;height:28px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center">×</button>
+  </div>
+</div>
+
+<script>
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', function(e) {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('install-bar').style.display = 'flex';
+});
+function installApp() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(function(r) {
+      document.getElementById('install-bar').style.display = 'none';
+      deferredPrompt = null;
+    });
+  }
+}
+window.addEventListener('appinstalled', function() {
+  document.getElementById('install-bar').style.display = 'none';
+});
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js').then(function(reg) {
+    console.log('SW registrado:', reg.scope);
+  }).catch(function(err) {
+    console.log('SW error:', err);
+  });
+}
+</script>
+
+</body>
+</html>
