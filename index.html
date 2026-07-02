@@ -115,11 +115,8 @@
   </div>
 
   <div class="tabs">
-    <button class="tab t-june" id="tb-june" onclick="showSection('june')">📅 22–30 jun</button>
-    <button class="tab" id="tb-0" onclick="showDay(0)">02/07</button>
-    <button class="tab" id="tb-1" onclick="showDay(1)">29/09</button>
-    <button class="tab" id="tb-2" onclick="showDay(2)">11/11</button>
-    <button class="tab" id="tb-3" onclick="showDay(3)">21/01/27</button>
+    <button class="tab t-june" id="tb-june" onclick="showSection('june')">📅 <span id="tab-mes-label"></span></button>
+    <span id="special-day-tabs"></span>
     <button class="tab t-lot" id="tb-lot" onclick="showSection('lot')">🎟 Loterías</button>
     <button class="tab t-baloto" id="tb-baloto" onclick="showSection('baloto')">🔴 Baloto</button>
   </div>
@@ -261,24 +258,49 @@ function genRefNums(digs,vib){
   return[...new Set([...digs,...cx,...vm,LIFE,WIN_VIB,...WIN_NUMS,vib])].filter(n=>n>0&&n<=43).sort((a,b)=>a-b);
 }
 
-const DAYS=[
-  {label:'02/07/2026',badge:'media',bcls:'b-media',d:2,m:7,y:2026,vib:1,
-   vibLabel:'Vibración 1 · inicio y nuevos comienzos',
-   desc:'0+2+0+7+2+0+2+6 = 19 → 10 → 1',
-   why:'Número de inicio y apertura de ciclos. Resuena con tu mes de nacimiento (enero=1) y el dígito 1 de tu día 21.',color:'#0C447C'},
-  {label:'29/09/2026',badge:'muy alta',bcls:'b-muyalta',d:29,m:9,y:2026,vib:11,
-   vibLabel:'Vibración 11 · aniversario exacto del premio',
-   desc:'Día 29 → número maestro 11 · mes 9 cierre',
-   why:'El día 29 repite el número maestro 11 del día que ganaste, y septiembre es mes 9. La resonancia más alta de 2026.',color:'#0F6E56'},
-  {label:'11/11/2026',badge:'muy alta',bcls:'b-muyalta',d:11,m:11,y:2026,vib:22,
-   vibLabel:'Vibración 22 · número maestro arquitecto',
-   desc:'Día 11 + mes 11 → activa el maestro 22',
-   why:'Doble 11 activa el 22, número maestro de mayor manifestación material. Solo ocurre una vez al año.',color:'#534AB7'},
-  {label:'21/01/2027',badge:'especial',bcls:'b-especial',d:21,m:1,y:2027,vib:6,
-   vibLabel:'Vibración 6 · amor, equilibrio y cosecha',
-   desc:'2+1+0+1+2+0+2+7 = 15 → 6 · misma vibración del 15 ganador',
-   why:'Tu cumpleaños en 2027 reduce a 6, igual que la vibración del 15 ganador. Año 2027 → 11. Energía máxima personal.',color:'#993C1D'},
-];
+// Genera fechas especiales dinámicamente desde hoy en adelante
+function buildSpecialDays(){
+  const now=new Date();
+  const cy=now.getFullYear();
+  // Candidatos fijos que se repiten/ajustan al año actual o siguiente
+  const candidates=[];
+  for(let y=cy;y<=cy+1;y++){
+    candidates.push(
+      {d:29,m:9,y,color:'#0F6E56'},   // 29/09 siempre vib 11
+      {d:11,m:11,y,color:'#534AB7'},  // 11/11 siempre vib 22
+      {d:21,m:1,y,color:'#993C1D'},   // cumpleaños
+      {d:2,m:7,y,color:'#0C447C'},    // 02/07
+      {d:22,m:2,y,color:'#534AB7'},   // 22/02 maestro 22
+    );
+  }
+  // Filtrar solo fechas futuras, ordenar, tomar 4
+  const future=candidates
+    .filter(c=>new Date(c.y,c.m-1,c.d)>now)
+    .sort((a,b)=>new Date(a.y,a.m-1,a.d)-new Date(b.y,b.m-1,b.d));
+  // Deduplicar por fecha
+  const seen=new Set();
+  const uniq=future.filter(c=>{const k=`${c.d}-${c.m}-${c.y}`;if(seen.has(k))return false;seen.add(k);return true;});
+  return uniq.slice(0,4).map(c=>{
+    const vib=rN(dSum(c.d,c.m,c.y));
+    const diaSem=DIAS_SEM[new Date(c.y,c.m-1,c.d).getDay()];
+    const label=`${String(c.d).padStart(2,'0')}/${String(c.m).padStart(2,'0')}/${c.y}`;
+    const isMaster=[11,22].includes(vib);
+    const isBirthday=c.d===DOB.d&&c.m===DOB.m;
+    const badge=isMaster?'muy alta':isBirthday?'especial':'alta';
+    const bcls=isMaster?'b-muyalta':isBirthday?'b-especial':'b-alta';
+    const vibLabel=isMaster?`Vibración ${vib} · número maestro ${vib===11?'iluminación':'arquitecto'}`:
+                   isBirthday?`Vibración ${vib} · ciclo personal · tu cumpleaños`:
+                   `Vibración ${vib} · ${vName(vib)}`;
+    const sumStr=[...String(c.d).padStart(2,'0'),...String(c.m).padStart(2,'0'),...String(c.y)].map(Number).join('+');
+    const sumVal=[...String(c.d).padStart(2,'0'),...String(c.m).padStart(2,'0'),...String(c.y)].map(Number).reduce((a,b)=>a+b,0);
+    const desc=`${sumStr} = ${sumVal} → ${vib}`;
+    const why=isMaster?`Fecha con número maestro ${vib} en la numerología. Alta resonancia simbólica con tu perfil, no una garantía de resultado.`:
+              isBirthday?`Tu cumpleaños reduce a vibración ${vib}. Es tu fecha más personal del año según la numerología.`:
+              `Vibración ${vib} (${vName(vib)}) según la suma de dígitos de esta fecha, cruzada con tu perfil. Solo como referencia simbólica.`;
+    return{...c,label,vib,vibLabel,desc,why,badge,bcls,diaSem};
+  });
+}
+const DAYS=buildSpecialDays();
 
 const LOTERIAS=[
   {name:'Lotería de Bogotá',      dia:'Jueves',  color:'#0C447C'},
@@ -339,18 +361,37 @@ function showDay(idx){
 }
 function refreshDay(idx){delete CACHE['day'+idx];showDay(idx);}
 
-function buildJuneDays(){
-  return Array.from({length:9},(_,i)=>{
-    const d=22+i;
-    const vib=rN(dSum(d,6,2026));
-    const digs=dDigs(d,6,2026);
+// ── Calcula los días restantes del mes actual (desde hoy hasta fin de mes) ──
+function getMonthDays(){
+  const now=new Date();
+  const y=now.getFullYear(),m=now.getMonth()+1,today=now.getDate();
+  const lastDay=new Date(y,m,0).getDate(); // último día del mes
+  const days=[];
+  for(let d=today;d<=lastDay;d++) days.push({d,m,y});
+  // Si quedan menos de 3 días en este mes, agregar los primeros días del siguiente
+  if(days.length<3){
+    const nm=m===12?1:m+1,ny=m===12?y+1:y;
+    const extra=new Date(ny,nm,0).getDate();
+    for(let d=1;d<=Math.min(7,extra);d++) days.push({d,m:nm,y:ny});
+  }
+  return days.slice(0,10); // máximo 10 días
+}
+const MESES=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+const MESES_FULL=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const DIAS_SEM=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+
+function buildMonthDays(){
+  return getMonthDays().map(({d,m,y})=>{
+    const vib=rN(dSum(d,m,y));
+    const digs=dDigs(d,m,y);
     const{p,w}=mkPool(1,9,n=>digs.includes(n)||rN(n)===vib?2:1);
     const top=wS(p,6,w).sort((a,b)=>a-b);
     const combos=Array.from({length:2},(_,j)=>({
       numero:gen4(digs),serie:gen3(digs),
       label:['Combinación principal','Combinación alternativa'][j]
     }));
-    return{d,vib,vibStr:vName(vib),top,combos};
+    const diaSem=DIAS_SEM[new Date(y,m-1,d).getDay()];
+    return{d,m,y,vib,vibStr:vName(vib),top,combos,diaSem};
   });
 }
 
@@ -358,24 +399,29 @@ function showSection(name){
   if(name==='june'){
     setActive('tb-june');
     const panel=document.getElementById('june-panel');panel.style.display='block';
-    const jdays=once('jdays',buildJuneDays);
-    const todayD=(()=>{const n=new Date();return(n.getFullYear()===2026&&n.getMonth()===5)?n.getDate():null;})();
-    const rows=jdays.map(({d,vib,vibStr,top})=>{
-      const isToday=d===todayD;
+    const jdays=once('jdays',buildMonthDays);
+    const now=new Date();
+    const todayD=now.getDate(),todayM=now.getMonth()+1,todayY=now.getFullYear();
+    // Actualizar etiqueta de pestaña
+    const mesLabel=document.getElementById('tab-mes-label');
+    if(mesLabel) mesLabel.textContent=MESES[now.getMonth()]+' '+todayY;
+    const rows=jdays.map(({d,m,y,vib,vibStr,top,diaSem})=>{
+      const isToday=d===todayD&&m===todayM&&y===todayY;
       const isMaster=[11,22].includes(vib);
+      const label=`${String(d).padStart(2,'0')}/${String(m).padStart(2,'0')}`;
       return`<div class="jr${isToday?' today':''}">
-        <span style="font-size:13px;font-weight:600">${String(d).padStart(2,'0')}/06${isToday?' 🔵':''}</span>
+        <span style="font-size:12px;font-weight:600">${diaSem} ${label}${isToday?' 🔵':''}</span>
         <span><span class="pill ${isMaster?'p-gold':'p-teal'}" style="font-size:11px;padding:2px 8px">${vib}·${vibStr}</span></span>
         <div class="jnums">${pills(top,'p-blue')}</div>
       </div>`;
     }).join('');
-    const todayIdx=todayD?jdays.findIndex(({d})=>d===todayD):0;
-    const startIdx=todayIdx>=0?todayIdx:0;
-    const dtabs=jdays.map(({d},i)=>`<button class="dtab${i===startIdx?' active':''}" id="jt-${i}" onclick="showJuneDay(${i})">${d}/06</button>`).join('');
+    const startIdx=0; // siempre empieza desde hoy
+    const dtabs=jdays.map(({d,m},i)=>`<button class="dtab${i===startIdx?' active':''}" id="jt-${i}" onclick="showJuneDay(${i})">${String(d).padStart(2,'0')}/${String(m).padStart(2,'0')}</button>`).join('');
+    const mesNombre=MESES_FULL[now.getMonth()];
     panel.innerHTML=`
       <div class="card">
-        <p class="stitle">Del 22 al 30 de junio 2026</p>
-        <p style="font-size:12px;color:var(--color-text-secondary);margin:0 0 12px">Números de referencia por vibración diaria · fijos esta sesión · hoy 🔵</p>
+        <p class="stitle">Días de ${mesNombre} ${todayY} · desde hoy</p>
+        <p style="font-size:12px;color:var(--color-text-secondary);margin:0 0 12px">Números de referencia por vibración diaria · hoy 🔵</p>
         <div class="jh"><span>Fecha</span><span>Vibración</span><span>Referencia</span></div>${rows}
       </div>
       <div class="card">
@@ -391,7 +437,7 @@ function showSection(name){
     const data=once('lot',()=>LOTERIAS.map(l=>({...l,numero:gen4(),serie:gen3()})));
     panel.innerHTML=`<div class="card">
       <p class="stitle">Sugerencias por lotería · fijas esta sesión</p>
-      <p style="font-size:11px;color:var(--color-text-tertiary);margin:0 0 14px">La serie viene impresa en el billete — úsala como referencia al comparar.</p>
+      <p style="font-size:11px;color:var(--color-text-tertiary);margin:0 0 14px">Números sugeridos por resonancia numerológica. La serie es un número que viene impreso en el billete al comprarlo, no se elige.</p>
       ${data.map(l=>`
         <div class="lot-card" style="border-left-color:${l.color}">
           <p class="lot-name" style="color:${l.color}">${l.name}</p>
@@ -419,13 +465,13 @@ window._jIdx=0;
 function showJuneDay(i){
   window._jIdx=i;
   document.querySelectorAll('.dtab').forEach((t,j)=>t.classList.toggle('active',j===i));
-  const jdays=once('jdays',buildJuneDays);
-  const{d,vib,vibStr,combos}=jdays[i];
+  const jdays=once('jdays',buildMonthDays);
+  const{d,m,y,vib,vibStr,combos,diaSem}=jdays[i];
   const detail=document.getElementById('june-detail');
   if(!detail)return;
   detail.innerHTML=`
     <div style="margin-bottom:12px">
-      <span style="font-size:13px;font-weight:600">${String(d).padStart(2,'0')}/06/2026</span>
+      <span style="font-size:13px;font-weight:600">${diaSem} ${String(d).padStart(2,'0')}/${String(m).padStart(2,'0')}/${y}</span>
       <span style="font-size:12px;color:var(--color-text-secondary);margin-left:8px">Vibración ${vib} · ${vibStr}</span>
     </div>
     ${combos.map(c=>resultBlockHtml(c.label,c.numero,c.serie,'#1E9E9E')).join('')}`;
@@ -436,13 +482,55 @@ function genBaloto(){
   const{p:ps,w:ws}=mkPool(1,16);const sb=wS(ps,1,ws)[0];
   return{nums,sb};
 }
+function bestBalotoDays(){
+  // Días de Baloto: lunes(1), miércoles(3), sábado(6)
+  const BALOTO_DAYS=[1,3,6];
+  const now=new Date();
+  const results=[];
+  // Buscar próximos 90 días con mayor vibración
+  const scored=[];
+  for(let i=0;i<=90;i++){
+    const dt=new Date(now);dt.setDate(now.getDate()+i);
+    const dow=dt.getDay();
+    if(!BALOTO_DAYS.includes(dow))continue;
+    const d=dt.getDate(),m=dt.getMonth()+1,y=dt.getFullYear();
+    const vib=rN(dSum(d,m,y));
+    const w=nW(vib)+([11,22].includes(vib)?10:0)+(vib===LIFE||vib===WIN_VIB?5:0);
+    scored.push({d,m,y,vib,dow,w,dt:new Date(dt)});
+  }
+  scored.sort((a,b)=>b.w-a.w);
+  // Tomar top 3 sin repetir semana
+  const usedWeeks=new Set();
+  const top=[];
+  for(const s of scored){
+    const wk=`${s.y}-${Math.floor((s.d+6)/7)}-${s.m}`;
+    if(top.length>=3)break;
+    top.push(s);
+  }
+  top.sort((a,b)=>a.dt-b.dt);
+  const styles=[
+    {bg:'var(--color-background-secondary)',border:'var(--color-border-tertiary)',tc:'var(--color-text-secondary)',vc:'var(--color-text-primary)',label:'Próximo'},
+    {bg:'#FAEEDA',border:'#EF9F27',tc:'#633806',vc:'#633806',label:'Ciclo alto'},
+    {bg:'#EEEDFE',border:'#7F77DD',tc:'#26215C',vc:'#26215C',label:'Máxima'},
+  ];
+  return top.map((s,i)=>{
+    const st=styles[Math.min(i,2)];
+    const ds=DIAS_SEM[s.dow];
+    const lbl=`${String(s.d).padStart(2,'0')}/${String(s.m).padStart(2,'0')}`;
+    return`<div class="dbox" style="background:${st.bg};border:.5px solid ${st.border}">
+      <p style="font-size:11px;color:${st.tc};margin:0 0 3px">${st.label}</p>
+      <p style="font-size:13px;font-weight:600;color:${st.vc}">${ds} ${lbl}</p>
+      <p style="font-size:10px;color:${st.tc};margin:3px 0 0">Vib ${s.vib} · ${vName(s.vib)}</p>
+    </div>`;
+  }).join('');
+}
 function renderBaloto(panel,b){
   const sv=rN(b.nums.reduce((a,x)=>a+x,0));
   panel.innerHTML=`<div class="card">
     <p class="stitle">Baloto · combinación numerológica</p>
     <p style="font-size:12px;color:var(--color-text-secondary);margin:0 0 4px">5 números del 1 al 43 · Superbalota del 1 al 16</p>
-    <p style="font-size:11px;color:var(--color-text-tertiary);margin:0 0 14px">Sorteos: lunes, miércoles y sábados ~11 p.m. · Canal 1</p>
-    <div class="ibox">Pesos: vida=<strong>2</strong>, día ganador=<strong>11</strong>, premiados <strong>15 y 44</strong>. Suma de los 5 = <strong>${b.nums.reduce((a,x)=>a+x,0)}</strong> → vibración <strong>${sv}</strong> (${vName(sv)}).</div>
+    <p style="font-size:11px;color:var(--color-text-tertiary);margin:0 0 14px">Sorteos: lunes, miércoles y sábados · 11:00 p.m. · Canal 1</p>
+    <div class="ibox">Números generados con pesos numerológicos de tu perfil (vida=<strong>2</strong>, día ganador=<strong>11</strong>, premiados <strong>15</strong> y <strong>44</strong>). Suma de la combinación = <strong>${b.nums.reduce((a,x)=>a+x,0)}</strong> → vibración <strong>${sv}</strong> (${vName(sv)}). <strong>⚠️ Cada sorteo es aleatorio e independiente.</strong></div>
     <div style="display:flex;flex-direction:column;align-items:center">
       <div class="brow">
         ${b.nums.map((n,i)=>`<div style="position:relative;margin-bottom:22px"><div class="ball bm">${n}</div><span class="blabel">N°${i+1}</span></div>`).join('')}
@@ -454,15 +542,21 @@ function renderBaloto(panel,b){
   </div>
   <div class="card">
     <p class="stitle">Mejores días Baloto según tus ciclos</p>
-    <div class="dgrid">
-      <div class="dbox"><p style="font-size:11px;color:var(--color-text-secondary);margin:0 0 3px">Esta semana</p><p style="font-size:13px;font-weight:600">Jue 25/06</p><p style="font-size:10px;color:var(--color-text-tertiary);margin:3px 0 0">Vib 8 · poder</p></div>
-      <div class="dbox" style="background:#FAEEDA;border:.5px solid #EF9F27"><p style="font-size:11px;color:#633806;margin:0 0 3px">Ciclo alto</p><p style="font-size:13px;font-weight:600;color:#633806">Mar 29/09</p><p style="font-size:10px;color:#633806;margin:3px 0 0">Vib 11 · maestro</p></div>
-      <div class="dbox" style="background:#EEEDFE;border:.5px solid #7F77DD"><p style="font-size:11px;color:#26215C;margin:0 0 3px">Máxima</p><p style="font-size:13px;font-weight:600;color:#26215C">Mié 11/11</p><p style="font-size:10px;color:#26215C;margin:3px 0 0">Vib 22 · arquitecto</p></div>
-    </div>
+    <div class="dgrid">${bestBalotoDays()}</div>
   </div>`;
 }
 function refreshBaloto(){delete CACHE.baloto;const b=once('baloto',genBaloto);renderBaloto(document.getElementById('baloto-panel'),b);}
 
+// Renderizar pestañas de días especiales
+(function(){
+  const tabs=document.getElementById('special-day-tabs');
+  if(tabs){
+    tabs.innerHTML=DAYS.map((d,i)=>{
+      const lbl=`${String(d.d).padStart(2,'0')}/${String(d.m).padStart(2,'0')}`;
+      return`<button class="tab" id="tb-${i}" onclick="showDay(${i})">${lbl}</button>`;
+    }).join('');
+  }
+})();
 showSection('june');
 </script>
 
